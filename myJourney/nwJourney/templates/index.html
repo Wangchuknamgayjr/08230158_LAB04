@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Journey</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background-color: #1E88E5;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #1E88E5;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #1E88E5;
+            padding: 10px;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="{% url 'index' %}">Home</a>
+        <a href="{% url 'about' %}">About Me</a>
+    </div>
+
+    <div class="container">
+        <h1>My Learning Journey</h1>
+
+        <!-- Journey Items in Card Format -->
+        {% for item in journey %}
+            <div class="card">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+            </div>
+        {% empty %}
+            <p style="text-align:center;">No learning journey added yet.</p>
+        {% endfor %}
+    </div>
+    
+
+    <footer>
+        © 2025 My Learning Journey | Created with Django
+    </footer>
+
+</body>
+</html>
